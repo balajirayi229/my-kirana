@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshmi Venkateswara Kirana & General Stores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding-bottom: 120px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #115e59 100%);
+            color: white;
+            text-align: center;
+            padding: 32px 20px 28px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 12px 30px rgba(13, 148, 136, 0.25);
+        }
+
+        .store-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: #fef08a;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 6px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 20px auto 0;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.01);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header-title {
+            font-size: 1.2rem;
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 15px;
+            margin-top: 2px;
+        }
+
+        .category-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0369a1;
+            background: #f0f9ff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin: 20px 0 12px 0;
+            border-left: 4px solid #0284c7;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+
+        .product-price {
+            font-size: 0.85rem;
+            color: #0d9488;
+            font-weight: 700;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            padding: 4px 10px;
+        }
+
+        .qty-btn {
+            background: #0d9488;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .qty-btn:active {
+            transform: scale(0.9);
+        }
+
+        .qty-btn.minus {
+            background: #f43f5e;
+        }
+
+        .qty-val {
+            font-weight: 700;
+            font-size: 0.95rem;
+            min-width: 20px;
+            text-align: center;
+            color: #0f172a;
+        }
+
+        /* Fixed Bottom Cart Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 14px 20px;
+            box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 550px;
+            margin: 0 auto;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .total-text {
+            font-size: 0.78rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .total-amount {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0d9488;
+        }
+
+        .btn-send-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-send-whatsapp:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="store-badge">⚡ Easy Order System</span>
+        <h1>Lakshmi Venkateswara Kirana</h1>
+        <p>⏰ Morning 6:00 AM – Evening 9:30 PM</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="card-header-title">🛒 General Items & Groceries</h2>
+            <p class="card-subtitle">Items select cheskoni, WhatsApp lo Direct Order pampandi!</p>
+
+            <!-- Kirana / Provisions -->
+            <div class="category-title">🌾 Kirana & Provisions (1 kg)</div>
+            
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">బెల్లం (Jaggery) 1kg</span><span class="product-price">₹64</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('బెల్లం 1kg', 64, -1)">-</button>
+                    <span class="qty-val" id="qty-బెల్లం 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('బెల్లం 1kg', 64, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">గోధుమపిండి 1kg</span><span class="product-price">₹70</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('గోధుమపిండి 1kg', 70, -1)">-</button>
+                    <span class="qty-val" id="qty-గోధుమపిండి 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('గోధుమపిండి 1kg', 70, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">ఇడ్లీరవ్వ 1kg</span><span class="product-price">₹45</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('ఇడ్లీరవ్వ 1kg', 45, -1)">-</button>
+                    <span class="qty-val" id="qty-ఇడ్లీరవ్వ 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('ఇడ్లీరవ్వ 1kg', 45, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">తెల్ల ఉప్మా రవ్వ 1kg</span><span class="product-price">₹48</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('తెల్ల ఉప్మా రవ్వ 1kg', 48, -1)">-</button>
+                    <span class="qty-val" id="qty-తెల్ల ఉప్మా రవ్వ 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('తెల్ల ఉప్మా రవ్వ 1kg', 48, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">ఎర్ర ఉప్మా రవ్వ 1kg</span><span class="product-price">₹48</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('ఎర్ర ఉప్మా రవ్వ 1kg', 48, -1)">-</button>
+                    <span class="qty-val" id="qty-ఎర్ర ఉప్మా రవ్వ 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('ఎర్ర ఉప్మా రవ్వ 1kg', 48, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">బియ్యం 1kg</span><span class="product-price">₹65</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('బియ్యం 1kg', 65, -1)">-</button>
+                    <span class="qty-val" id="qty-బియ్యం 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('బియ్యం 1kg', 65, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">మైదా 1kg</span><span class="product-price">₹50</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('మైదా 1kg', 50, -1)">-</button>
+                    <span class="qty-val" id="qty-మైదా 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('మైదా 1kg', 50, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">శనగ పిండి 1kg</span><span class="product-price">₹100</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('శనగ పిండి 1kg', 100, -1)">-</button>
+                    <span class="qty-val" id="qty-శనగ పిండి 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('శనగ పిండి 1kg', 100, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">పంచుదార (Sugar) 1kg</span><span class="product-price">₹54</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('పంచుదార 1kg', 54, -1)">-</button>
+                    <span class="qty-val" id="qty-పంచుదార 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('పంచుదార 1kg', 54, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">సాల్ట్ 1kg</span><span class="product-price">₹20</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('సాల్ట్ 1kg', 20, -1)">-</button>
+                    <span class="qty-val" id="qty-సాల్ట్ 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('సాల్ట్ 1kg', 20, 1)">+</button>
+                </div>
+            </div>
+
+            <!-- Dals & Spices -->
+            <div class="category-title">🧆 Dals & Spices</div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">కందిపప్పు 1kg</span><span class="product-price">₹140</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('కందిపప్పు 1kg', 140, -1)">-</button>
+                    <span class="qty-val" id="qty-కందిపప్పు 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('కందిపప్పు 1kg', 140, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">మినపప్పు 1kg</span><span class="product-price">₹130</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('మినపప్పు 1kg', 130, -1)">-</button>
+                    <span class="qty-val" id="qty-మినపప్పు 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('మినపప్పు 1kg', 130, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">పెసరపప్పు 1kg</span><span class="product-price">₹130</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('పెసరపప్పు 1kg', 130, -1)">-</button>
+                    <span class="qty-val" id="qty-పెసరపప్పు 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('పెసరపప్పు 1kg', 130, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">ఎండుమిర్చి 1kg</span><span class="product-price">₹250</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('ఎండుమిర్చి 1kg', 250, -1)">-</button>
+                    <span class="qty-val" id="qty-ఎండుమిర్చి 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('ఎండుమిర్చి 1kg', 250, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">వెల్లుల్లిపాయలు 1kg</span><span class="product-price">₹140</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('వెల్లుల్లిపాయలు 1kg', 140, -1)">-</button>
+                    <span class="qty-val" id="qty-వెల్లుల్లిపాయలు 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('వెల్లుల్లిపాయలు 1kg', 140, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">జీలకర్ర 1kg</span><span class="product-price">₹380</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('జీలకర్ర 1kg', 380, -1)">-</button>
+                    <span class="qty-val" id="qty-జీలకర్ర 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('జీలకర్ర 1kg', 380, 1)">+</button>
+                </div>
+            </div>
+
+            <!-- Oils & Seeds -->
+            <div class="category-title">🛢️ Oils & Seeds</div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">P.M నూనె 1kg</span><span class="product-price">₹140</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('P.M నూనె 1kg', 140, -1)">-</button>
+                    <span class="qty-val" id="qty-P.M నూనె 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('P.M నూనె 1kg', 140, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">సన్‌ఫ్లవర్ నూనె 1kg</span><span class="product-price">₹185</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('సన్‌ఫ్లవర్ నూనె 1kg', 185, -1)">-</button>
+                    <span class="qty-val" id="qty-సన్‌ఫ్లవర్ నూనె 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('సన్‌ఫ్లవర్ నూనె 1kg', 185, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">వేరుశనగ నూనె 1kg</span><span class="product-price">₹160</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('వేరుశనగ నూనె 1kg', 160, -1)">-</button>
+                    <span class="qty-val" id="qty-వేరుశనగ నూనె 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('వేరుశనగ నూనె 1kg', 160, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">వేరుశనగ గుళ్ళు 1kg</span><span class="product-price">₹160</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('వేరుశనగ గుళ్ళు 1kg', 160, -1)">-</button>
+                    <span class="qty-val" id="qty-వేరుశనగ గుళ్ళు 1kg">0</span>
+                    <button class="qty-btn" onclick="updateQty('వేరుశనగ గుళ్ళు 1kg', 160, 1)">+</button>
+                </div>
+            </div>
+
+            <!-- Masala & Packets -->
+            <div class="category-title">🌶️ Masala & Packets</div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">పసుపు (50g)</span><span class="product-price">₹13</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('పసుపు (50g)', 13, -1)">-</button>
+                    <span class="qty-val" id="qty-పసుపు (50g)">0</span>
+                    <button class="qty-btn" onclick="updateQty('పసుపు (50g)', 13, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">పసుపు (₹5 Pkt)</span><span class="product-price">₹5</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('పసుపు (₹5 Pkt)', 5, -1)">-</button>
+                    <span class="qty-val" id="qty-పసుపు (₹5 Pkt)">0</span>
+                    <button class="qty-btn" onclick="updateQty('పసుపు (₹5 Pkt)', 5, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">కుంకుమ</span><span class="product-price">₹5</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('కుంకుమ', 5, -1)">-</button>
+                    <span class="qty-val" id="qty-కుంకుమ">0</span>
+                    <button class="qty-btn" onclick="updateQty('కుంకుమ', 5, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">కారం (50g)</span><span class="product-price">₹25</span></div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('కారం (50g)', 25, -1)">-</button>
+                    <span class="qty-val" id="qty-కారం (50g)">0</span>
+                    <button class="qty-btn" onclick="updateQty('కారం (50g)', 25, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="product-row">
+                <div class="product-info"><span class="product-name">కారం (100g)</span><span class="product-price">₹50</span></
